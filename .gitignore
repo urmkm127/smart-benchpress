@@ -1,0 +1,31 @@
+# STM32CubeIDE generated build products
+**/Debug/
+**/Release/
+*.o
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# Local IDE state and debugger sessions
+.metadata/
+*.launch
+*.log
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python and operating system caches
+__pycache__/
+*.py[cod]
+.venv/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# dashboard/dist is hand-authored source and must be committed.

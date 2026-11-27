@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local dashboard for Smart Bench workout and set reports.">
+  <title>Smart Bench · Workout Report</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="protocol.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">Ⅱ</span> SMART BENCH <span class="brand-sub">Workout report</span></a>
+    <div class="connection"><span id="connection-state" role="status">Board disconnected</span><button id="connect">Connect STM2</button></div>
+  </header>
+  <main>
+    <div id="notice" class="notice" role="status">Connect STM2 by USB, then select its port with Connect STM2.</div>
+    <section id="waiting" class="waiting">
+      <div class="eyebrow">YOUR WORKOUT, IN VIEW</div>
+      <h1>Review your sets.<br>Keep training.</h1>
+      <p class="lead">Rerack the bar and press keypad <kbd>D</kbd> to publish your recorded sets.<br class="wide-only"> You can start another set whenever you are ready.</p>
+      <div class="steps">
+        <article><span class="step-label">CONNECT</span><h2>Connect STM2 to your laptop</h2><p>Use STM2's ST-LINK USB port, then select the serial port in your browser.</p></article>
+        <article><span class="step-label">TRAIN</span><h2>Unrack to start. Rerack to finish.</h2><p>Run each set as usual. The first calibration is reused throughout the power cycle.</p></article>
+        <article><span class="step-label">EXPORT</span><h2>Rerack, then press keypad D</h2><p>Publish the current recording group. Unrack again to record more sets in a new group.</p></article>
+      </div>
+    </section>
+    <section id="report" hidden aria-labelledby="report-title">
+      <div class="report-heading"><div><div class="eyebrow">SET REPORT READY</div><h1 id="report-title">Your set report</h1><p id="report-meta"></p></div><button id="download" class="secondary">Save results</button></div>
+      <p id="overflow" class="warning" hidden></p>
+      <div class="metrics">
+        <article><span>Recorded sets</span><strong id="total-sets">—</strong></article>
+        <article><span>Total repetitions</span><strong id="total-reps">—</strong></article>
+        <article><span>Total volume <small>Weight × repetitions</small></span><strong id="total-volume">—</strong></article>
+        <article><span>Assisted sets</span><strong id="assist-sets">—</strong></article>
+      </div>
+      <div class="overview"><div><h2>Repetitions by set</h2><p>Sets with measurement issues appear in orange.</p></div><div id="rep-chart" class="rep-chart" aria-label="Repetitions by set"></div></div>
+      <div class="section-heading"><h2>Set analysis</h2><span>Calculated by STM2</span></div>
+      <div id="sets" class="sets"></div>
+      <p class="footnote">Ascent-time increase compares the final repetition with the average of the first one or two. It differs from velocity loss. Instability scores and next-set suggestions follow the firmware's demonstration rules.</p>
+    </section>
+  </main>
+  <footer><span>SMART BENCH / LOCAL DEMO</span><span>One initial calibration · Set records processed by STM2</span></footer>
+</body>
+</html>
